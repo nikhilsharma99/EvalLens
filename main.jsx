@@ -60,7 +60,7 @@ const icons = [
   Settings,
 ];
 const route = () =>
-  Math.max(0, pages.indexOf(decodeURIComponent(location.hash.slice(1))));
+  Math.max(0, pages.indexOf(location.hash.slice(1).replaceAll("%20", " ")));
 const blank = {
   title: "New evaluation",
   feature: "Text generation",
@@ -119,7 +119,8 @@ function App() {
     [comparison, C] = state([]),
     [sort, O] = state("id");
   function go(i) {
-    location.hash = pages[i];
+    if (innerWidth <= 760) S(true);
+    if (route() !== i) history.pushState(null, "", "#" + pages[i]);
     P(i);
     F({});
     M("");
@@ -133,6 +134,9 @@ function App() {
   useEffect(() => {
     window.onhashchange = () => {
       if (route() !== p) {
+        R(null);
+        U(null);
+        M("");
         P(route());
         F({});
       }
@@ -206,7 +210,7 @@ function App() {
       t.id && !copy ? t : [t],
       "Case saved",
     );
-    go(2);
+    if (route() === 1) go(2);
     M("Saved " + (x.id || x[0].id));
     T(blank);
   }
@@ -241,7 +245,7 @@ function App() {
         );
       }
       if (compare) C(done);
-      else if (done.length === 1 && p !== 3) open(done[0]);
+      else if (done.length === 1 && p !== 3 && route() === p) open(done[0]);
       else
         M(
           done.length +
@@ -364,7 +368,7 @@ function App() {
       <p>
         Prompt - {x.prompt} / Expected - {x.expected || "Unavailable"}
       </p>
-      <div className="row">
+      <div className="metrics">
         {Object.entries(x.metrics).map(([k, v]) => (
           <span key={k}>
             {k} <b>{v ?? "N/A"}</b> {x.used[k] ? "× " + x.used[k] : "excluded"}
@@ -402,7 +406,7 @@ function App() {
   };
   return (
     <div className={(dark ? "dark " : "") + (small ? "compact" : "")} id="app">
-      <aside>
+      <aside aria-label="Workspace navigation">
         <div className="brand">
           <ScanEye />
           <span>EvalLens</span>
@@ -415,6 +419,7 @@ function App() {
               <a
                 href={"#" + name}
                 title={name}
+                aria-label={name}
                 aria-current={p === i ? "page" : undefined}
                 onClick={(e) => {
                   e.preventDefault();
@@ -437,11 +442,15 @@ function App() {
       </aside>
       <main>
         <header>
-          <button aria-label="Toggle navigation" onClick={() => S(!small)}>
+          <button
+            aria-expanded={!small}
+            aria-label="Toggle navigation"
+            onClick={() => S(!small)}
+          >
             <PanelLeft />
           </button>{" "}
-          Workspace / <b>{pages[p]}</b>
-          <span className="ml-auto">Includes synthetic data</span>
+          <span className="crumb">Workspace /</span> <b>{pages[p]}</b>
+          <span className="ml-auto">Synthetic data included</span>
           <button
             aria-label="Theme"
             onClick={() => {
@@ -525,7 +534,9 @@ function App() {
           {[2, 3].includes(p) && (
             <section>
               <div className="row">
-                <h2>{cases.length} cases</h2>
+                <h2>
+                  {cases.length} {cases.length === 1 ? "case" : "cases"}
+                </h2>
                 <Select
                   name="Sort"
                   list={["id", "title", "feature", "language", "priority"]}
@@ -610,6 +621,7 @@ function App() {
                 )}
               </div>
               <Table
+                key={JSON.stringify([p, f, sort])}
                 rows={cases}
                 cols="id title feature language priority"
                 check={
@@ -736,6 +748,7 @@ function App() {
             ) : (
               <section>
                 <Table
+                  key={JSON.stringify([p, f, sort])}
                   rows={runs.map((x) => ({
                     ...x,
                     change: x.regression
@@ -818,6 +831,7 @@ function App() {
                     </div>
                   ) : (
                     <Table
+                      key={JSON.stringify([p, f, sort])}
                       rows={bugs}
                       cols="id title case severity priority status model"
                       action={(x) => (
@@ -873,7 +887,7 @@ function App() {
                   </button>
                 </div>
               </section>
-              <div className="plots">
+              <div className="plots comparison">
                 {comparison.map((x) =>
                   result(db.runs.find((y) => y.id === x.id) || x),
                 )}

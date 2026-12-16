@@ -1,5 +1,17 @@
 @import "tailwindcss" source(none);
 @source "./*.jsx";
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  position: sticky;
+  left: 0;
+  color: var(--soft);
+  font-size: 13px;
+}
 .lanes {
   display: grid;
   grid-template-columns: repeat(6, minmax(144px, 1fr));
@@ -482,4 +494,108 @@ section a {
 }
 .bar progress::-moz-progress-bar {
   background: var(--accent);
+}
+@media (max-width: 760px) {
+  #app.compact {
+    --side: 48px;
+  }
+  #app main {
+    margin-left: 48px;
+  }
+  #app.compact aside {
+    padding: 0 4px;
+  }
+  .compact aside a {
+    padding: 8px 0;
+    justify-content: center;
+  }
+  .compact .brand {
+    padding: 0;
+    justify-content: center;
+    height: 60px;
+  }
+  #app header {
+    gap: 4px;
+    font-size: 12px;
+  }
+  #app header span.ml-auto {
+    display: block;
+    font-size: 11px;
+    max-width: 96px;
+    text-align: right;
+  }
+  #app header .crumb {
+    display: none;
+  }
+  #app .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .filters :is(label, input, select) {
+    min-width: 0;
+    width: 100%;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .stats strong {
+    font-size: 24px;
+  }
+  .stats div:last-child {
+    grid-column: 1/-1;
+  }
+  .stats div:nth-child(even) {
+    border: 0;
+  }
+  .stats small {
+    font-size: 12px;
+  }
+  .heading h1 {
+    font-size: 22px;
+  }
+  #app .bar {
+    grid-template-columns: minmax(0, 1fr) 20% 28px;
+  }
+  #app .pager {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .pager button {
+    padding: 8px;
+  }
+  .row > * {
+    max-width: 100%;
+  }
+  #app .scroll {
+    max-width: calc(100% + 40px);
+  }
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 8px;
+  font-size: 13px;
+  color: var(--soft);
+}
+.metrics span {
+  padding: 8px;
+  background: var(--bg);
+  border-radius: 4px;
+}
+.metrics b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.comparison {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  scroll-margin-top: 16px;
+}
+.comparison .three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .comparison .three {
+    display: block;
+  }
 }

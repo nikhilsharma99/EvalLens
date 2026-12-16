@@ -1,4 +1,10 @@
 .env
+.env.*
+*.log
+*.sqlite*
+*.zip
+*.pem
+*.key
 .git
 .venv
 *.db*

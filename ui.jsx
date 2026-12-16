@@ -51,7 +51,12 @@ export function Fields({ data, set, keys, options = {} }) {
           <label key={k}>
             {cap(k)}
             {options[k] ? (
-              <Select name={cap(k)} list={options[k]} value={data[k]} set={change} />
+              <Select
+                name={cap(k)}
+                list={options[k]}
+                value={data[k]}
+                set={change}
+              />
             ) : k === "review" ? (
               <input
                 type="checkbox"
@@ -84,7 +89,11 @@ export function Fields({ data, set, keys, options = {} }) {
     </div>
   );
 }
-export function Table({ rows, cols, action, check }) {
+export function Table({ rows, cols, action, check, full = false }) {
+  const [offset, move] = React.useState(0);
+  const size = 25;
+  const start = full || offset >= rows.length ? 0 : offset;
+  const end = full ? rows.length : Math.min(start + size, rows.length);
   return rows.length ? (
     <div className="scroll">
       <table>
@@ -98,7 +107,7 @@ export function Table({ rows, cols, action, check }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
+          {rows.slice(start, end).map((r) => (
             <tr key={r.id}>
               {check && <td>{check(r)}</td>}
               {cols.split(" ").map((k) => (
@@ -129,6 +138,19 @@ export function Table({ rows, cols, action, check }) {
           ))}
         </tbody>
       </table>
+      {!full && rows.length > size && (
+        <div className="pager">
+          <button disabled={!start} onClick={() => move(start - size)}>
+            Previous
+          </button>
+          <span aria-live="polite">
+            {start + 1} to {end} of {rows.length}
+          </span>
+          <button disabled={end === rows.length} onClick={() => move(end)}>
+            Next
+          </button>
+        </div>
+      )}
     </div>
   ) : (
     <p>No matching records</p>

@@ -189,6 +189,7 @@ export default function Analytics({ runs, bugs, cases, open, report }) {
       <section>
         <h2>{report ? "Supporting records" : "Recent executions"}</h2>
         <Table
+          full={!!report}
           rows={
             report
               ? rows.map((x) => ({ ...x, preference: x.human?.preference }))
