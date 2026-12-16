@@ -1,0 +1,10 @@
+services:
+  lens:
+    build: .
+    ports: ["127.0.0.1:8060:8060"]
+    volumes: ["data:/data"]
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+volumes:
+  data: {}

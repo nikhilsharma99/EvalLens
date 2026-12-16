@@ -1,0 +1,32 @@
+{
+  "name": "evallens",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "jsdom": "^26.1.0",
+    "lucide-react": "^1.93.0",
+    "papaparse": "^5.7.2",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "tailwindcss": "^4.3.5",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "devDependencies": {
+    "pdf-lib": "^1.17.1"
+  }
+}

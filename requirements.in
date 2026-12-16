@@ -1,0 +1,8 @@
+fastapi
+sqlalchemy
+google-genai
+uvicorn
+pytest
+pytest-cov
+ruff
+python-dotenv
