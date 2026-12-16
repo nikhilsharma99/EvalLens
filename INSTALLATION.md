@@ -9,7 +9,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
 
 Open http://127.0.0.1:8060 and stop with Ctrl+C. Subsequent launches only need start.ps1. The server serves the compiled Vite application and API on one origin. Rebuild after changing JSX.
 
-For Linux with Python 3.13 and Node 24, create and activate a venv, then run
+For Linux with Python 3.13 and Node 24.19 or later in the 24 series, create and activate a venv, then run
 
 ```sh
 python -m venv .venv

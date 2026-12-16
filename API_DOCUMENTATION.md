@@ -1,6 +1,6 @@
 # Local API
 
-Open /docs for generated OpenAPI forms or /openapi.json for schemas. Send application/json to POST routes. Use loopback only.
+Open /docs for generated OpenAPI forms or /openapi.json for schemas. Send a known Content-Length and application/json to POST routes. Use loopback only.
 
 - GET /api returns cases, runs, bugs, features, model and key-presence flag.
 - GET /api/docs returns local Markdown documents.
@@ -16,4 +16,4 @@ Example manual request body
 {"title":"Fare","feature":"Translation","language":"German","expected":"Preis €40","actual":"Preis €14","provider":"Manual","model":"Candidate A","threshold":80}
 ```
 
-Expect Fail with a Numbers score of zero. Error classes include 404 missing record, 409 unmet precondition, 422 invalid payload, 429 rate limiting and 502 provider failure.
+Expect Fail with a Numbers score of zero. Error classes include 404 missing record, 409 unmet precondition, 422 invalid payload, 429 rate limiting and 502 provider failure or malformed generation.

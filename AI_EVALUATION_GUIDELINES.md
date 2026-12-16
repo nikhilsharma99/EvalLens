@@ -11,7 +11,7 @@ The score is the sum of metric percentages times their enabled weights divided b
 - Coverage counts matched reference token occurrences divided by reference length. Extra claims do not reduce recall.
 - ROUGE-1 F1 balances unigram precision and recall. Reordered arguments can retain a perfect bag of words.
 - Character F1 averages n-gram F1 through order six. The chrF variant removes whitespace and combines mean precision and recall at beta 2. Both reward spelling overlap even when meanings differ.
-- Numbers compares sorted patterns for digits, dates, times and selected currencies. Locale formatting, sign, conversions and associations between amounts and people require inspection.
+- Numbers compares sorted patterns for digits, dates, times and selected currencies. Lexical v2 includes leading plus and minus signs. Locale formatting, conversions and associations between amounts and people require inspection.
 - Names uses capitalized Latin words. It misses scripts without capitalization and may include sentence starters. It is disabled by default.
 
 ## Decision and escalation

@@ -1,7 +1,7 @@
 # Defect record
 
 - Summary and user impact
-- Test ID, run ID and model version
+- Test ID, run ID, scoring version and model version
 - Feature, language, platform and configuration
 - Preconditions, sanitized source and steps
 - Expected reference and actual output

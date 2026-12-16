@@ -1,6 +1,6 @@
 # Test inventory
 
-The executable inventory is defined in fixtures.py. Export Test library as JSON for all fields and IDs.
+This inventory excludes automated software checks. The executable inventory is defined in fixtures.py. Export Test library as JSON for all fields and IDs.
 
 | Initial IDs | Count | Coverage |
 |---|---:|---|

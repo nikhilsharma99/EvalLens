@@ -1,5 +1,13 @@
 # Implementation and verification log
 
+## 1.1 maintenance
+
+- [x] Audit, migrate, update dependencies, revise mobile navigation, retest workflows and refresh screenshots.
+- [x] Verify 108 local checks and record findings in [the release report](FINAL_QA_REPORT.md).
+- [ ] Verify hosted repository and Actions after authentication.
+
+## 1.0 baseline
+
 - [x] Inspect blank workspace, initialize Git, provision Python 3.13 and local Node, lock dependencies.
 - [x] Implement deterministic scoring, SQLite version gate, fixtures, provider registry and human review.
 - [x] Connect ten React views, report exports, batch runner and defect workflow.

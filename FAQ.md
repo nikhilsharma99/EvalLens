@@ -12,5 +12,8 @@ SQLite stores records locally in lens.db unless DB is configured. Browser storag
 ## What if Gemini fails?
 Check credentials and model availability, media size and account limits. Wait before retrying a rate limit. Use Manual for offline work. Previous completed runs stay saved.
 
+## Why does the library stop after 25 rows?
+Use Next under the table. Filtering returns to page one. Export uses the full filtered selection.
+
 ## Why is the page missing?
 Build dist with setup.ps1. Use the loopback address and check whether another process owns port 8060.
