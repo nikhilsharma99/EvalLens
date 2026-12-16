@@ -9,7 +9,10 @@ def tokens(s):
 
 def numbers(s):
     return sorted(
-        re.findall(r"\d+(?:[.,:/-]\d+)*|[$€₹£]|\b(?:usd|eur|inr|gbp)\b", s.lower())
+        re.findall(
+            r"[+\u2212-]?\d+(?:[.,:/-]\d+)*|[$€₹£]|\b(?:usd|eur|inr|gbp)\b",
+            s.lower().replace("\u2212", "-"),
+        )
     )
 
 
@@ -92,5 +95,5 @@ def score(d):
         status=status,
         notes=" · ".join(reason)
         or ("Reference match" if a else "Reference unavailable"),
-        method="Lexical v1",
+        method="Lexical v2",
     )

@@ -38,8 +38,10 @@ async def guard(request: Request, call_next):
     from starlette.responses import Response
 
     if request.method == "POST" and (
-        request.headers.get("content-type") != "application/json"
+        request.headers.get("content-type", "").split(";")[0].strip().lower()
+        != "application/json"
         or request.headers.get("sec-fetch-site", "same-origin") != "same-origin"
+        or not request.headers.get("content-length", "").isdigit()
         or int(request.headers.get("content-length", 0)) > 12000000
     ):
         return Response(status_code=400)
@@ -192,14 +194,17 @@ def defect(c, r, demo=False):
 
 
 def record(c, d, demo=False):
-    previous = next(
-        (
-            x
-            for x in items(c, "R")
-            if d["case"] and all(x[k] == d[k] for k in ["case", "provider", "model"])
-        ),
-        None,
+    prior = (
+        c.exec_driver_sql(
+            """SELECT data FROM records WHERE kind='R'
+        AND json_extract(data,'$.case')=? AND json_extract(data,'$.provider')=?
+        AND json_extract(data,'$.model')=? ORDER BY id DESC LIMIT 1""",
+            (d["case"], d["provider"], d["model"]),
+        ).scalar()
+        if d["case"]
+        else None
     )
+    previous = json.loads(prior) if prior else None
     d.update(score(d))
     d.update(
         previous=previous and previous["id"],
@@ -286,6 +291,10 @@ with engine.begin() as c:
         )
         seed(c)
         c.exec_driver_sql("pragma user_version=1")
+    if c.exec_driver_sql("pragma user_version").scalar() == 1:
+        c.exec_driver_sql("""CREATE INDEX IF NOT EXISTS history ON records
+        (kind,json_extract(data,'$.case'),json_extract(data,'$.provider'),json_extract(data,'$.model'),id DESC)""")
+        c.exec_driver_sql("pragma user_version=2")
 
 
 @app.get("/api")
@@ -373,6 +382,14 @@ def run(x: Run):
         raise HTTPException(
             429 if getattr(e, "code", 0) == 429 else 502,
             "Provider unavailable, timed out or rate limited. Retry later.",
+        )
+    if x.provider == "Gemini" and (
+        not isinstance(d["actual"], str)
+        or not d["actual"].strip()
+        or len(d["actual"]) > 16000
+    ):
+        raise HTTPException(
+            502, "Provider returned an empty, invalid or oversized response"
         )
     if not d["actual"]:
         raise HTTPException(422, "Supply a response")

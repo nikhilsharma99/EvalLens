@@ -242,3 +242,84 @@ def test_docs():
 def teardown_module():
     app.engine.dispose()
     folder.cleanup()
+
+
+@pytest.mark.parametrize("answer", [None, "  ", {}, ["answer"], "a" * 16001])
+def test_bad_candidate_never_saved(monkeypatch, answer):
+    before = len(app.state()["runs"])
+    monkeypatch.setitem(app.providers, "Gemini", lambda _: answer)
+    assert post("/api/run", json=base | dict(provider="Gemini")).status_code == 502
+    assert len(app.state()["runs"]) == before
+
+
+@pytest.mark.parametrize(
+    "expected,actual",
+    [
+        ("-8 degrees", "8 degrees"),
+        ("EUR -20", "EUR 20"),
+        ("Anna arrived", "Ana arrived"),
+        ("Train cancelled", "Train not cancelled"),
+        ("Meeting Monday", "Meeting Monday at the station"),
+        ("Milk and bread", "Milk"),
+        ("3 red tiles", "3 blue tiles"),
+        ("YES", "YES plus explanation"),
+        ("Paris", "Berlin"),
+        ("Turn left", "Turn right"),
+        ("Summary", "Word " * 3000),
+    ],
+)
+def test_wrong_or_unsupported_claims(expected, actual):
+    d = dict(expected=expected, actual=actual)
+    r = score(d)
+    assert r == score(d) and r["status"] != "Pass" and r["notes"]
+    if "-" in expected:
+        assert r["metrics"]["Numbers"] == 0
+
+
+def test_migration_integrity():
+    with app.engine.connect() as c:
+        assert c.exec_driver_sql("pragma user_version").scalar() == 2
+        assert c.exec_driver_sql("pragma integrity_check").scalar() == "ok"
+        assert "history" in [
+            x[1] for x in c.exec_driver_sql("pragma index_list(records)")
+        ]
+
+
+def test_demo_reset_retains_edits():
+    post("/api/edit/T-005", json=base | dict(title="Edited itinerary"))
+    post("/api/reset", json={})
+    assert (
+        next(t for t in app.state()["cases"] if t["id"] == "T-005")["title"]
+        == "Edited itinerary"
+    )
+
+
+def test_upgrade_existing_database_and_restart(tmp_path):
+    import sqlite3
+    import subprocess
+    import sys
+
+    db = tmp_path / "legacy.db"
+    with sqlite3.connect(db) as c:
+        c.execute(
+            "create table records(id integer primary key autoincrement,code text unique,kind text,demo integer,data text)"
+        )
+        c.execute("pragma user_version=1")
+        c.execute(
+            "insert into records(code,kind,demo,data) values('T-own','T',0,?)",
+            ('{"title":"keep me"}',),
+        )
+    c.close()
+    for _ in range(2):
+        subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import app;assert app.state()['cases']==[dict(title='keep me')];app.engine.dispose()",
+            ],
+            env=dict(os.environ, DB=str(db)),
+            check=True,
+        )
+    with sqlite3.connect(db) as c:
+        assert c.execute("pragma user_version").fetchone() == (2,)
+    c.close()
