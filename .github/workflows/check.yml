@@ -21,4 +21,4 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: python e2e.py
+      - run: python tests/e2e.py

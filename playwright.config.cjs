@@ -1,4 +1,5 @@
 module.exports = {
+  testDir: "./tests",
   testMatch: "flow.spec.cjs",
   workers: 1,
   expect: { timeout: 6000 },

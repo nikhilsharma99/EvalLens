@@ -1,7 +1,7 @@
 import React from "react";
 import { it, expect, vi } from "vitest";
 import { render, fireEvent, screen } from "@testing-library/react";
-import { Table, Fields, parse } from "./ui";
+import { Table, Fields, parse } from "../src/ui";
 it("displays the empty state", () => {
   render(<Table rows={[]} cols="id" />);
   expect(screen.getByText("No matching records")).toBeTruthy();

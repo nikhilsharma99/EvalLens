@@ -275,6 +275,9 @@ function App() {
       onChange={(e) => F({ ...f, q: e.target.value })}
     />
   );
+  const guides = Object.values(docs).filter((text) =>
+    text.toLowerCase().includes((f.q || "").trim().toLowerCase()),
+  );
   let filters = (
     <div className="row filters">
       {[0, 7].includes(p) ? (
@@ -325,8 +328,8 @@ function App() {
       </div>
       <Fields data={t} set={T} keys="reference review" />
       <p>
-        Use a trusted reference. Generated outputs are unverified. Replay copies
-        the expected result. Challenge uses a simulated error.
+        A reference answer takes precedence over the expected result. Replay
+        copies the expected result. Challenge supplies a test error.
       </p>
       <Media value={t.media} set={(media) => T({ ...t, media, tiles: 0 })} />
     </>
@@ -366,7 +369,8 @@ function App() {
       <Media value={tile(x).media} />
       <p>{x.notes}</p>
       <p>
-        Prompt - {x.prompt} / Expected - {x.expected || "Unavailable"}
+        {x.prompt && <>Prompt: {x.prompt}</>}{" "}
+        {x.reference && <>Expected: {x.expected}</>}
       </p>
       <div className="metrics">
         {Object.entries(x.metrics).map(([k, v]) => (
@@ -376,8 +380,7 @@ function App() {
         ))}
       </div>
       <p>
-        Human checks · facts, context, grammar, relevance, translation,
-        completeness and instructions. {x.criteria}{" "}
+        {x.criteria}{" "}
         {x.human
           ? " · " +
             x.human.verdict +
@@ -385,7 +388,7 @@ function App() {
             x.human.preference +
             "/5 · " +
             x.human.comment
-          : " · Pending"}
+          : "Awaiting review"}
       </p>
       {x.human && (
         <p>
@@ -436,7 +439,7 @@ function App() {
           <span>
             Local workspace
             <br />
-            SQLite · v1
+            SQLite
           </span>
         </footer>
       </aside>
@@ -667,8 +670,9 @@ function App() {
                       </button>
                       <button
                         onClick={() =>
-                          confirm("Delete " + x.id + "? History stays.") &&
-                          mutate("/delete/" + x.id, {}, "Deleted")
+                          confirm(
+                            "Delete " + x.id + "? Run history will be kept.",
+                          ) && mutate("/delete/" + x.id, {}, "Deleted")
                         }
                       >
                         Delete
@@ -944,18 +948,26 @@ function App() {
           {p === 8 && (
             <>
               {search}
-              {Object.entries(docs)
-                .filter(([k, v]) =>
-                  (k + v).toLowerCase().includes((f.q || "").toLowerCase()),
-                )
-                .map(([k, v]) => (
-                  <section key={k}>
+              {!guides.length && (
+                <p>No matching guides. Try “translation” or “weights”.</p>
+              )}
+              {guides.map((text) => {
+                const [title, ...lines] = text.split("\n");
+                return (
+                  <section key={title}>
                     <details open={!!f.q}>
-                      <summary>{k.replaceAll("_", " ")}</summary>
-                      <p className="whitespace-pre-wrap">{v}</p>
+                      <summary>{title.replace(/^# /, "")}</summary>
+                      {lines.map((line, i) =>
+                        line.startsWith("## ") ? (
+                          <h2 key={i}>{line.slice(3)}</h2>
+                        ) : line.startsWith("```") || !line ? null : (
+                          <p key={i}>{line.replace(/^- /, "• ")}</p>
+                        ),
+                      )}
                     </details>
                   </section>
-                ))}
+                );
+              })}
             </>
           )}
           {p === 9 && (
@@ -1020,11 +1032,11 @@ function App() {
               <section>
                 <h2>Demo records</h2>
                 <p>
-                  Replace synthetic records. Edited records and your runs stay.
+                  Resetting the demo keeps your cases, edits and run history.
                 </p>
                 <button
                   onClick={() =>
-                    confirm("Replace seeded records?") &&
+                    confirm("Restore the original demo data?") &&
                     mutate("/reset", {}, "Demo reset")
                   }
                 >

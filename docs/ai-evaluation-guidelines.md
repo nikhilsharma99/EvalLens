@@ -16,6 +16,8 @@ The score is the sum of metric percentages times their enabled weights divided b
 
 ## Decision and escalation
 
-Missing references, no usable weights and mandatory review trigger Needs Review. Otherwise a numeric discrepancy or score below threshold fails. Only normalized matches above threshold pass automatically. Remaining outputs go to review. A failed paraphrase may still be correct.
+For instruction following, Lexical v2.1 requires an exact match for automatic acceptance. A normalized match with different capitalization or spacing goes to review unless the score already falls below the threshold. For example, BerLin cannot automatically pass a request for lowercase text.
+
+Missing references, no usable weights and mandatory review trigger Needs Review. Otherwise a numeric discrepancy or score below threshold fails. For other features, a normalized match at or above the threshold passes automatically. Remaining outputs go to review. A failed paraphrase may still be correct.
 
 Inspect additions for possible unsupported claims and omissions for lost context. Highlighting indicates literal word differences. Check facts against the source, including entity roles and dates. Evaluate grammar, fluency, semantics, completeness, register and instruction adherence manually. Similarity cannot prove truth. Rate preference from 1 (unusable) to 5 (ready), record evidence and select a verdict. Gemini generates candidates only. No automated judge or embeddings are used.

@@ -101,6 +101,12 @@ def test_no_reference_override():
 
 
 def test_fixture_mix():
+    for case in fixtures():
+        assert case["alternative"] and case["alternative"] != case["expected"]
+        assert case["alternative"] != "Unknown response"
+        assert score(dict(case, actual=case["alternative"]))["status"] != "Pass"
+        if case["feature"] == "Instruction following":
+            assert score(dict(case, actual=case["expected"]))["status"] == "Pass"
     assert list(Counter(x["feature"] for x in fixtures()).values()) == [
         10,
         15,
@@ -236,7 +242,16 @@ def test_reset():
 
 
 def test_docs():
-    assert "TASKS" in client.get("/api/docs").json()
+    guides = client.get("/api/docs").json()
+    assert {
+        "USER_GUIDE",
+        "FAQ",
+        "AI_EVALUATION_GUIDELINES",
+        "INSTALLATION",
+        "LIMITATIONS",
+    } <= guides.keys()
+    assert "TASKS" not in guides
+    assert all(text.startswith("# ") for text in guides.values())
 
 
 def teardown_module():

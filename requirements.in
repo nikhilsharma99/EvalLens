@@ -1,8 +1,11 @@
+# Application
 fastapi
-sqlalchemy
 google-genai
+python-dotenv
+sqlalchemy
 uvicorn
+
+# Tests and linting
 pytest
 pytest-cov
 ruff
-python-dotenv

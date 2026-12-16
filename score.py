@@ -73,6 +73,9 @@ def score(d):
     missing = list((Counter(a) - Counter(b)).elements())
     extra = list((Counter(b) - Counter(a)).elements())
     reason = []
+    strict_format = d.get("feature") == "Instruction following"
+    if strict_format and a and a == b and x != y:
+        reason.append("Check capitalization and spacing against the instruction")
     if nums and a:
         reason.append("Number, date or currency mismatch")
     if missing:
@@ -85,7 +88,7 @@ def score(d):
         else "Fail"
         if nums or value < float(d.get("threshold", 80))
         else "Pass"
-        if a == b
+        if a == b and (not strict_format or x == y)
         else "Needs Review"
     )
     return dict(
@@ -95,5 +98,5 @@ def score(d):
         status=status,
         notes=" · ".join(reason)
         or ("Reference match" if a else "Reference unavailable"),
-        method="Lexical v2",
+        method="Lexical v2.1" if strict_format else "Lexical v2",
     )

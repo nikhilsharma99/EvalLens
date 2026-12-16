@@ -71,7 +71,7 @@ export default function Analytics({ runs, bugs, cases, open, report }) {
     runs.filter((r) => r.regression).length +
     " regressions";
   let method =
-    "Weighted reference overlap and quantity checks with recorded human decisions. Similarity cannot verify truth or fluency. Synthetic, Replay and Challenge are simulated. Time excludes missing values.";
+    "Scores measure overlap with the reference and flag changed quantities. Reviewers assess facts and fluency. Synthetic, Replay and Challenge runs are simulated. Latency averages exclude missing times.";
   let cols = "case title model provider score status created";
   return (
     <>

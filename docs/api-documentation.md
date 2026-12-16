@@ -3,7 +3,7 @@
 Open /docs for generated OpenAPI forms or /openapi.json for schemas. Send a known Content-Length and application/json to POST routes. Use loopback only.
 
 - GET /api returns cases, runs, bugs, features, model and key-presence flag.
-- GET /api/docs returns local Markdown documents.
+- GET /api/docs returns the user guide, evaluation guidelines, FAQ, installation notes and limitations.
 - POST /api/cases accepts 1–500 case objects. POST /api/edit/{id} replaces case fields. POST /api/delete/{id} accepts {}.
 - POST /api/run evaluates one case. Omit case for a standalone response. Gemini can incur charges.
 - POST /api/file/{id} takes a failed run ID and {}. POST /api/bugs/{id} updates ticket metadata.

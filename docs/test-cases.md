@@ -1,6 +1,6 @@
 # Test inventory
 
-This inventory excludes automated software checks. The executable inventory is defined in fixtures.py. Export Test library as JSON for all fields and IDs.
+The 75 demo cases live in `fixtures.py`. Each case pairs a reference with a deliberately incorrect response. For example, the flight case asks where a trip from Oslo to Paris starts. Replay answers Oslo and Challenge answers Paris.
 
 | Initial IDs | Count | Coverage |
 |---|---:|---|

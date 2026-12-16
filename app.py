@@ -260,7 +260,7 @@ def seed(c):
                     r,
                     status="Pass",
                     human=dict(
-                        comment="Synthetic reviewer accepted the reference",
+                        comment="Demo review: the response matches the reference.",
                         preference=4,
                         verdict="Pass",
                     ),
@@ -280,7 +280,9 @@ def seed(c):
             "Reopened",
         ][i % 7]
         if b["status"] in ["Resolved", "Closed"]:
-            b["resolution"] = "Synthetic correction verified against fixture"
+            b["resolution"] = (
+                "Demo retest: the corrected response matches the reference."
+            )
         put(c, "B", b, b["id"], True)
 
 
@@ -441,7 +443,20 @@ def review(id: str, x: Review):
 
 @app.get("/api/docs")
 def docs():
-    return {p.stem: p.read_text(encoding="utf8") for p in Path(".").glob("*.md")}
+    guides = [
+        "user-guide",
+        "ai-evaluation-guidelines",
+        "faq",
+        "limitations",
+        "installation",
+    ]
+    folder = Path(__file__).parent / "docs"
+    return {
+        name.replace("-", "_").upper(): (folder / f"{name}.md").read_text(
+            encoding="utf8"
+        )
+        for name in guides
+    }
 
 
 app.mount("/", StaticFiles(directory="dist", html=True, check_dir=False))

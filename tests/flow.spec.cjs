@@ -62,6 +62,10 @@ test("navigation, tablet and themes", async ({ page: p }) => {
       await p.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(820);
   }
+  await p.getByTitle("Documentation").click();
+  await p.getByLabel("Search").fill("Why does Replay");
+  await expect(p.getByText("Why does Replay score so well?")).toBeVisible();
+  await expect(p.locator("article")).not.toContainText("TASKS");
   expect(errors).toEqual([]);
 });
 test("run a selected case and persist", async ({ page: p }) => {
