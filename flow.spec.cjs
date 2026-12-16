@@ -221,22 +221,45 @@ test("pagination, filter reset, weights and report variants", async ({
   await p.getByLabel("Coverage").fill("7");
   await p.reload();
   await expect(p.getByLabel("Coverage")).toHaveValue("7");
-  await p.getByTitle("Reports").click();
+  // Keep the twelve downloads independent of Chromium's per-page download limits.
+  const browser = p.context().browser();
   for (let i = 0; i < 6; i++) {
-    await p.getByLabel("Report", { exact: true }).selectOption({ index: i });
-    await expect(p.locator("table")).toBeVisible();
-    for (const format of ["CSV", "JSON"]) {
-      const dl = p.waitForEvent("download");
-      await p.getByText(format, { exact: true }).click();
-      const text = fs.readFileSync(await (await dl).path(), "utf8");
-      expect(
-        (format === "CSV"
-          ? Papa.parse(text, { header: true }).data
-          : JSON.parse(text))[0].methodology,
-      ).toContain("reference");
-    }
-    expect(
-      (await PDFDocument.load(await p.pdf())).getPageCount(),
-    ).toBeGreaterThan(0);
+    await test.step("Export report " + (i + 1), async () => {
+      const reportPage = await browser.newPage();
+      try {
+        await reportPage.goto(new URL("/#Reports", p.url()).href);
+        const selector = reportPage.getByLabel("Report", { exact: true });
+        const [name] = await selector.selectOption({ index: i });
+        await expect(reportPage.locator("table")).toBeVisible();
+        for (const format of ["CSV", "JSON"]) {
+          await test.step(name + " " + format, async () => {
+            const button = reportPage.getByRole("button", {
+              name: format,
+              exact: true,
+            });
+            await expect(button).toBeEnabled();
+            const [file] = await Promise.all([
+              reportPage.waitForEvent("download", { timeout: 10000 }),
+              button.click(),
+            ]);
+            expect(file.suggestedFilename()).toBe(
+              name + "." + format.toLowerCase(),
+            );
+            const text = fs.readFileSync(await file.path(), "utf8");
+            const rows =
+              format === "CSV"
+                ? Papa.parse(text, { header: true }).data
+                : JSON.parse(text);
+            expect(rows[0].methodology).toContain("reference");
+            expect(rows[0].report).toBe(name);
+          });
+        }
+        expect(
+          (await PDFDocument.load(await reportPage.pdf())).getPageCount(),
+        ).toBeGreaterThan(0);
+      } finally {
+        await reportPage.close();
+      }
+    });
   }
 });
