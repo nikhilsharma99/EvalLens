@@ -2,7 +2,7 @@
 
 ## Current regression checks
 
-The Windows run passed all 108 tests with 97.59% backend statement coverage (283 of 290 statements). Each demo case now has a distinct incorrect candidate. The tests verify that none of those 75 candidates passes automatically.
+The Windows run passed all 112 tests (90 backend, 7 frontend and 15 browser tests) with 97.74% backend statement coverage (303 of 310 statements). Each demo case now has a distinct incorrect candidate. The tests verify that none of those 75 candidates passes automatically.
 
 ## Version 1.1 baseline
 

@@ -1,5 +1,7 @@
 # User guide
 
+For a first run, open Try a translation test in Documentation. It takes you through a French currency error and a Polish directions check without an API key.
+
 ## Create a case
 
 In Test library, choose New case. Add the source, prompt and expected result. If you also supply a reference answer, scoring uses that answer. Attach a PNG, JPEG or MP4 under 3.7 MB if the case requires media.

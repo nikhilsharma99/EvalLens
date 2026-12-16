@@ -27,9 +27,11 @@ Open [localhost on port 8060](http://127.0.0.1:8060). Setup downloads the depend
 
 To reproduce the example, open **Test execution**, search for **Invoice amount**, select **Challenge** and click **Run**. Open the latest failure in **Results**. With the default translation weights, the score is 52.6 out of 100.
 
+Follow the [French and Polish walkthrough](docs/sample-test.md) to compare a correct translation with a currency error and export the result.
+
 ## Test library
 
-The 75 cases cover English, German, Hindi, Gujarati and Marathi. They include translation, summarization, question answering and image tasks. [Browse the cases](docs/test-cases.md) or [import your own](docs/user-guide.md).
+The 75 cases cover English, German, French, Polish and Hindi. They include translation, summarization, question answering and image tasks. [Browse the cases](docs/test-cases.md) or [import your own](docs/user-guide.md).
 
 Replay returns the expected answer. Challenge supplies a deliberate error. Both are simulations. To evaluate an actual model, paste its response or connect Gemini. The [scoring guide](docs/ai-evaluation-guidelines.md) explains when a reviewer needs to check meaning, tone or facts.
 
@@ -42,3 +44,7 @@ FastAPI serves the React client and stores test history in SQLite. See the [arch
 Run `.\test.ps1` on Windows with Chrome installed. The [test suite](docs/testing-guidelines.md) covers scoring, persistence, the interface and browser workflows. [Release results](docs/final-qa-report.md) list the tested environments and coverage.
 
 EvalLens is intended for a single user on localhost. Review the [limitations](docs/limitations.md) before entering sensitive data.
+
+## Future development
+
+The next priorities are native-speaker review, blind model comparisons and faster history searches. See the [roadmap](docs/roadmap.md) for proposed changes and acceptance criteria.

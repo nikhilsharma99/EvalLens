@@ -15,3 +15,5 @@ The 75 demo cases live in `fixtures.py`. Each case pairs a reference with a deli
 | T-071–075 |5|Invalid dates, ambiguity and conflicting constraints|
 
 For T-014 compare the euro reference with a dollar response. The currency guard should fail. For T-015 verify the Hindi speaker's gender manually. For T-025 check whether the river context is preserved. For T-061 a single red tile plus two should yield 3.
+
+T-019 through T-021 cover French vocabulary, currency and formality. T-022 through T-024 cover Polish grammatical gender, złoty amounts and directions. See the [sample test](sample-test.md).

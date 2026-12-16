@@ -267,3 +267,37 @@ test("pagination, filter reset, weights and report variants", async ({
     });
   }
 });
+test("French ticket price and Polish directions walkthrough", async ({
+  page: p,
+}) => {
+  const nav = (name) => p.getByTitle(name).click();
+  await nav("Documentation");
+  await p.getByText("Try a translation test", { exact: true }).click();
+  await expect(p.getByText("1. Run a French baseline")).toBeVisible();
+  await expect(
+    p.getByText("Future development", { exact: true }),
+  ).toBeVisible();
+  for (const [provider, status] of [
+    ["Replay", "Pass"],
+    ["Challenge", "Fail"],
+  ]) {
+    await nav("Test execution");
+    await p.getByLabel("languages").selectOption("French");
+    await p.getByLabel("Search").fill("T-020");
+    await p.getByLabel("Provider").selectOption(provider);
+    await p.getByRole("button", { name: "Run", exact: true }).click();
+    await expect(p.getByText("1 completed")).toBeVisible();
+    await nav("Results");
+    await expect(p.locator("tbody tr").first()).toContainText(status);
+    await expect(p.locator("tbody tr").first()).toContainText("Ticket price");
+  }
+  await nav("Test library");
+  await p.getByLabel("languages").selectOption("Polish");
+  await p.getByLabel("Search").fill("T-024");
+  await p.getByText("Edit", { exact: true }).click();
+  await p
+    .getByLabel("Actual output")
+    .fill("Skr\u0119\u0107 w prawo przy mo\u015bcie.");
+  await p.getByText("Evaluate", { exact: true }).click();
+  await expect(p.locator("mark").filter({ hasText: "prawo" })).toBeVisible();
+});

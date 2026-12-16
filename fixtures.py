@@ -27,12 +27,12 @@ Female speaker|I am going home. (female)|मैं घर जा रही ह�
 Missing negation|Do not open the door.|दरवाज़ा मत खोलो।|Hindi|दरवाज़ा खोलो।
 Mixed chat|Meeting कल है|The meeting is tomorrow|English|The meeting was yesterday
 Ticket count|Two tickets, please (use digits)|कृपया 2 टिकट दें।|Hindi|कृपया 3 टिकट दें।
-Station query|Where is the station?|સ્ટેશન ક્યાં છે?|Gujarati|બસ ક્યાં છે?
-Fare preservation|Fare is ₹80|ભાડું ₹80 છે|Gujarati|ભાડું €80 છે
-Polite seating|Please sit down.|કૃપા કરીને બેસો.|Gujarati|બેસ.
-Female arrival|I arrived. (female)|मी आले.|Marathi|मी आलो.
-Morning alarm|Wake me at 7|मला 7 वाजता उठवा|Marathi|मला 9 वाजता उठवा
-Live directions|Turn left|डावीकडे वळा|Marathi|उजवीकडे वळा
+Station query|Where is the station?|Où est la gare ?|French|Où est la banque ?
+Ticket price|The ticket costs €80.|Le billet coûte 80 €.|French|Le billet coûte 80 $.
+Formal invitation|Please sit down. (formal)|Veuillez vous asseoir.|French|Assieds-toi.
+Arrival message|I arrived. (female speaker)|Przyjechałam.|Polish|Przyjechałem.
+Ticket refund|The refund is 90 PLN.|Zwrot wynosi 90 zł.|Polish|Zwrot wynosi 90 €.
+Live directions|Turn left at the bridge.|Skręć w lewo przy moście.|Polish|Skręć w prawo przy moście.
 Ambiguous bank|Bank (river context)|Ufer|German|Geldinstitut
 Meeting notes|Budget approved. Lee ships Monday. Coffee ended.|Budget approved, Lee ships Monday.|English|Lee rejected the budget on Monday.
 Email digest|Hi Jo. Order 15 dispatched. ETA Tuesday. Thanks.|Order 15 arrives Tuesday.|English|Order 51 arrives Tuesday.

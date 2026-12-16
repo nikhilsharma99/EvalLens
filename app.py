@@ -286,6 +286,34 @@ def seed(c):
         put(c, "B", b, b["id"], True)
 
 
+def upgrade_demo_languages(c):
+    if c.exec_driver_sql("pragma user_version").scalar() == 2:
+        # Refresh only built-in examples. Keep user edits and their historical snapshots.
+        replacements = {
+            f"T-{i:03}": d for i, d in enumerate(fixtures(), 1) if 19 <= i <= 24
+        }
+        for kind in ("T", "R", "B"):
+            for row in items(c, kind):
+                case_id = row.get("case") or row.get("id")
+                if (
+                    not row.get("demo")
+                    or case_id not in replacements
+                    or row.get("language") not in {"Gujarati", "Marathi"}
+                ):
+                    continue
+                wrong = row.get("actual") != row["expected"]
+                row.update(replacements[case_id])
+                if kind != "T":
+                    row["actual"] = row["alternative"] if wrong else row["expected"]
+                    result = score(row)
+                    if kind == "B":
+                        result.pop("status")
+                        row["description"] = result["notes"]
+                    row.update(result)
+                put(c, kind, row, row["id"], True)
+        c.exec_driver_sql("pragma user_version=3")
+
+
 with engine.begin() as c:
     if not c.exec_driver_sql("pragma user_version").scalar():
         c.exec_driver_sql(
@@ -297,6 +325,8 @@ with engine.begin() as c:
         c.exec_driver_sql("""CREATE INDEX IF NOT EXISTS history ON records
         (kind,json_extract(data,'$.case'),json_extract(data,'$.provider'),json_extract(data,'$.model'),id DESC)""")
         c.exec_driver_sql("pragma user_version=2")
+
+    upgrade_demo_languages(c)
 
 
 @app.get("/api")
@@ -444,11 +474,13 @@ def review(id: str, x: Review):
 @app.get("/api/docs")
 def docs():
     guides = [
+        "sample-test",
         "user-guide",
         "ai-evaluation-guidelines",
         "faq",
         "limitations",
         "installation",
+        "roadmap",
     ]
     folder = Path(__file__).parent / "docs"
     return {

@@ -160,7 +160,13 @@ function App() {
     );
   let options = {
     feature: db.features,
-    language: ["English", "German", "Hindi", "Gujarati", "Marathi"],
+    language: [
+      ...new Set(
+        ["English", "German", "French", "Polish", "Hindi", t.language].filter(
+          Boolean,
+        ),
+      ),
+    ],
     priority: ["Low", "Medium", "High"],
     provider: ["Manual", "Replay", "Challenge", "Gemini"],
     severity: levels,
@@ -297,7 +303,17 @@ function App() {
         search
       )}
       {filter("feature", db.features, "features")}
-      {filter("language", options.language, "languages")}
+      {filter(
+        "language",
+        unique([
+          ...options.language,
+          ...db.cases
+            .concat(db.runs, db.bugs)
+            .map((x) => x.language)
+            .filter(Boolean),
+        ]),
+        "languages",
+      )}
       {![2, 3].includes(p) &&
         filter(
           "model",

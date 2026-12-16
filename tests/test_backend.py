@@ -250,6 +250,7 @@ def test_docs():
         "INSTALLATION",
         "LIMITATIONS",
     } <= guides.keys()
+    assert "ROADMAP" in guides and "SAMPLE_TEST" in guides
     assert "TASKS" not in guides
     assert all(text.startswith("# ") for text in guides.values())
 
@@ -293,7 +294,7 @@ def test_wrong_or_unsupported_claims(expected, actual):
 
 def test_migration_integrity():
     with app.engine.connect() as c:
-        assert c.exec_driver_sql("pragma user_version").scalar() == 2
+        assert c.exec_driver_sql("pragma user_version").scalar() == 3
         assert c.exec_driver_sql("pragma integrity_check").scalar() == "ok"
         assert "history" in [
             x[1] for x in c.exec_driver_sql("pragma index_list(records)")
@@ -336,5 +337,56 @@ def test_upgrade_existing_database_and_restart(tmp_path):
             check=True,
         )
     with sqlite3.connect(db) as c:
-        assert c.execute("pragma user_version").fetchone() == (2,)
+        assert c.execute("pragma user_version").fetchone() == (3,)
     c.close()
+
+
+def test_language_inventory():
+    cases = list(fixtures())
+    assert {x["language"] for x in cases} == {
+        "English",
+        "German",
+        "French",
+        "Polish",
+        "Hindi",
+    }
+    for language in ["French", "Polish"]:
+        samples = [x for x in cases if x["language"] == language]
+        assert len(samples) == 3
+        assert all(
+            score(dict(x, actual=x["expected"]))["status"] == "Pass" for x in samples
+        )
+        assert all(
+            score(dict(x, actual=x["alternative"]))["status"] != "Pass" for x in samples
+        )
+
+
+def test_polish_currency():
+    assert (
+        score(
+            dict(
+                expected="Zwrot wynosi 90 zł.", actual="Zwrot wynosi 90 €.", threshold=0
+            )
+        )["status"]
+        == "Fail"
+    )
+
+
+def test_upgrade_only_replaces_demo_snapshots():
+    with app.engine.connect() as c:
+        c.exec_driver_sql("begin")
+        try:
+            c.exec_driver_sql("pragma user_version=2")
+            old = dict(base, language="Gujarati", case="T-020", actual="wrong")
+            for kind in ("T", "R", "B"):
+                app.put(c, kind, dict(old, status="Open"), kind + "-example", True)
+            app.put(c, "T", old, "T-020", False)
+            app.upgrade_demo_languages(c)
+            assert app.get(c, "T-020", "T")["language"] == "Gujarati"
+            assert app.get(c, "T-example", "T")["language"] == "French"
+            assert app.get(c, "R-example", "R")["status"] == "Fail"
+            ticket = app.get(c, "B-example", "B")
+            assert ticket["status"] == "Open" and ticket["language"] == "French"
+            assert ticket["metrics"]["Numbers"] == 0
+        finally:
+            c.rollback()

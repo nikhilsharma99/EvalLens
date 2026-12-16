@@ -10,7 +10,7 @@ def tokens(s):
 def numbers(s):
     return sorted(
         re.findall(
-            r"[+\u2212-]?\d+(?:[.,:/-]\d+)*|[$€₹£]|\b(?:usd|eur|inr|gbp)\b",
+            r"[+\u2212-]?\d+(?:[.,:/-]\d+)*|[$€₹£]|\b(?:usd|eur|inr|gbp|pln|zł)\b",
             s.lower().replace("\u2212", "-"),
         )
     )

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added French and Polish translation cases, a guided test and a roadmap. Existing user-created data stays available.
+
 - Require an exact match before automatically passing an instruction-following response.
 - Added distinct examples of incorrect responses to the demo cases.
 - Separated user help from development and release notes.
