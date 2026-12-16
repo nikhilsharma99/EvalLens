@@ -1,5 +1,9 @@
 # EvalLens 1.1 QA report
 
+## Publication verification
+
+The public main branch at `80fcc7d` matched all 54 tracked files in the local release. [GitHub Actions run 49864957259](https://github.com/nikhilsharma99/EvalLens/actions/runs/49864957259) passed on Ubuntu. An independent Windows rerun passed the same 108 checks with 97.54% backend statement coverage. The audit found stale publication notes and no missing tracked files.
+
 ## Local release assessment
 
 Ready for local portfolio demonstration. The final Windows run completed 108 automated checks with 108 passed, zero failed and zero skipped. The 75 AI scenarios are a separate inventory. A fresh seed provides 162 simulated historical executions and seven defect examples.
@@ -29,4 +33,4 @@ The first UNSLOP review found an oversized phone sidebar and filter stack, crowd
 
 ## Limits
 
-These tests sample workflows and do not exhaust every control combination, codec or accessibility technology. Chrome used synthetic data. Live Gemini, Docker runtime and GitHub-hosted CI were not exercised. No external deployment was performed. See [limitations](LIMITATIONS.md) for the trust model.
+These tests sample workflows and do not exhaust every control combination, codec or accessibility technology. Chrome used synthetic data. Live Gemini and the Docker runtime were not exercised. No external deployment was performed. See [limitations](LIMITATIONS.md) for the trust model.

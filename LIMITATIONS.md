@@ -6,4 +6,4 @@
 - Lexical metrics cannot establish truth, equivalence, grammar, hallucination absence or native fluency. See AI_EVALUATION_GUIDELINES.md. Human judgments are subjective.
 - Visual fixtures are schematic shapes. Video support depends on browser codec and model capability. No local inference model, Ollama adapter, embedding model or AI judge is bundled.
 - PDF export uses browser printing. CSV and JSON contain series data. Large reports may need landscape orientation. CSV spreadsheet formula protection can prepend an apostrophe. Prefer JSON for exact round trips.
-- Live Gemini calls and Docker execution require independent verification. CI runs only after publication to an enabled repository.
+- Live Gemini calls and Docker execution require independent verification. GitHub Actions tests the offline workflows on Ubuntu without live credentials.

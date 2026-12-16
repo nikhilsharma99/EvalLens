@@ -4,7 +4,7 @@
 
 - [x] Audit, migrate, update dependencies, revise mobile navigation, retest workflows and refresh screenshots.
 - [x] Verify 108 local checks and record findings in [the release report](FINAL_QA_REPORT.md).
-- [ ] Verify hosted repository and Actions after authentication.
+- [x] Verify public repository contents and [GitHub Actions run 49864957259](https://github.com/nikhilsharma99/EvalLens/actions/runs/49864957259).
 
 ## 1.0 baseline
 
@@ -16,7 +16,7 @@
 - [x] Windows test.ps1 passed 68 Pytest, 7 Vitest and 6 Playwright tests. Backend statement coverage 271 of 278, 97.48%.
 - [x] Check navigation at 1440 and 820 pixels, console errors, SQLite persistence, demo reset, CSV round trip and PDF/CSV/JSON execution reports.
 - [x] Document usage, test design, evaluation boundaries and local configuration.
-- [ ] External checks remain for live Gemini, Docker runtime and hosted GitHub Actions.
+- [ ] External checks remain for live Gemini, Docker runtime.
 
 ## UNSLOP reviews
 

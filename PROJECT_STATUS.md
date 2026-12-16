@@ -1,6 +1,6 @@
 # EvalLens 1.1 release status
 
-The local Windows build passed its release checks. The [QA report](FINAL_QA_REPORT.md) records the observed results. Remote publication and hosted CI have not been verified.
+The local Windows build passed its release checks. The [QA report](FINAL_QA_REPORT.md) records the observed results. The repository is public and [GitHub Actions run 49864957259](https://github.com/nikhilsharma99/EvalLens/actions/runs/49864957259) passed on the published release.
 
 ## Audit
 
@@ -12,4 +12,4 @@ The local Windows build passed its release checks. The [QA report](FINAL_QA_REPO
 
 ## Outstanding verification
 
-Live provider behavior, Docker startup and hosted Actions require external checks. The platform remains a single-user workbench. Server-side pagination, multi-user access controls and an independently reviewed translation set are future improvements.
+Live provider behavior and Docker startup still require external checks. The platform remains a single-user workbench. Server-side pagination, multi-user access controls and an independently reviewed translation set are future improvements.
